@@ -1,153 +1,149 @@
 .print
 .print ==========================================================
 .print SQLite Practice Set 1 (Lessons 1–21)
-.print File : lesson21a_exercise1.sql
-.print Exercises : 1–5
+.print File : lesson21d_practice-exercises-16-20.sql
+.print Exercises : 16–20
 .print ==========================================================
 
 .print
 .print ==========================================================
-.print Exercise 1 : Create Books Table
-.print ==========================================================
-
-.print
-.print SQL Executed:
-.print ----------------------------------------------------------
-.print DROP TABLE IF EXISTS books;
-.print
-.print CREATE TABLE books (
-.print     id INTEGER PRIMARY KEY,
-.print     title TEXT,
-.print     author TEXT,
-.print     price INTEGER
-.print );
-.print ----------------------------------------------------------
-
-DROP TABLE IF EXISTS books;
-
-CREATE TABLE books (
-    id INTEGER PRIMARY KEY,
-    title TEXT,
-    author TEXT,
-    price INTEGER
-);
-
-.print
-.print ✔ Table 'books' created successfully.
-
-.print
-.print ==========================================================
-.print Exercise 2 : Insert Sample Data
-.print ==========================================================
-
-.print
-.print SQL Executed:
-.print ----------------------------------------------------------
-.print INSERT INTO books (...)
-.print ----------------------------------------------------------
-
-INSERT INTO books (title, author, price)
-VALUES
-('Python Basics', 'John Smith', 500),
-('SQLite Made Easy', 'David Brown', 650),
-('Learning Flask', 'Alice Green', 850),
-('HTML & CSS', 'Robert White', 400),
-('JavaScript Essentials', 'Emily Clark', 700);
-
-.print
-.print Result of:
-.print SELECT * FROM books;
-.print ----------------------------------------------------------
-
-SELECT *
-FROM books;
-
-.print
-.print What you learned:
-.print INSERT INTO adds new rows to an existing table.
-
-.print
-.print ==========================================================
-.print Exercise 3 : WHERE Clause
+.print Exercise 16 : WHERE + COUNT()
 .print ==========================================================
 
 .print Scenario:
-.print Show books costing Rs. 500 or less.
+.print Count how many books cost Rs. 600 or more.
+
+.print
+.print SQL Executed:
+.print ----------------------------------------------------------
+.print SELECT COUNT(*) AS Expensive_Books
+.print FROM books
+.print WHERE price >= 600;
+.print ----------------------------------------------------------
+
+SELECT COUNT(*) AS Expensive_Books
+FROM books
+WHERE price >= 600;
+
+.print
+.print What you learned:
+.print Aggregate functions can be combined with WHERE.
+
+.print
+.print ==========================================================
+.print Exercise 17 : WHERE + AVG()
+.print ==========================================================
+
+.print Scenario:
+.print Find the average price of books costing Rs. 600 or more.
+
+.print
+.print SQL Executed:
+.print ----------------------------------------------------------
+.print SELECT AVG(price) AS Average_Price
+.print FROM books
+.print WHERE price >= 600;
+.print ----------------------------------------------------------
+
+SELECT AVG(price) AS Average_Price
+FROM books
+WHERE price >= 600;
+
+.print
+.print What you learned:
+.print Aggregate functions work on filtered rows.
+
+.print
+.print ==========================================================
+.print Exercise 18 : ORDER BY + LIMIT
+.print ==========================================================
+
+.print Scenario:
+.print Display the most expensive book.
 
 .print
 .print SQL Executed:
 .print ----------------------------------------------------------
 .print SELECT *
 .print FROM books
-.print WHERE price <= 500;
+.print ORDER BY price DESC
+.print LIMIT 1;
 .print ----------------------------------------------------------
 
 SELECT *
 FROM books
-WHERE price <= 500;
+ORDER BY price DESC
+LIMIT 1;
 
 .print
 .print What you learned:
-.print WHERE filters rows that satisfy a condition.
+.print ORDER BY and LIMIT together help find top or bottom records.
 
 .print
 .print ==========================================================
-.print Exercise 4 : ORDER BY
+.print Exercise 19 : LIKE + ORDER BY
 .print ==========================================================
 
 .print Scenario:
-.print Display books from the cheapest to the most expensive.
+.print Display books whose title contains the word 'Python'.
 
 .print
 .print SQL Executed:
 .print ----------------------------------------------------------
 .print SELECT *
 .print FROM books
-.print ORDER BY price ASC;
+.print WHERE title LIKE '%%Python%%'
+.print ORDER BY title;
 .print ----------------------------------------------------------
 
 SELECT *
 FROM books
-ORDER BY price ASC;
+WHERE title LIKE '%Python%'
+ORDER BY title;
 
 .print
 .print What you learned:
-.print ORDER BY ASC sorts rows from lowest to highest.
+.print LIKE and ORDER BY are often used together when searching.
 
 .print
 .print ==========================================================
-.print Exercise 5 : LIMIT
+.print Exercise 20 : Combined Conditions
 .print ==========================================================
 
 .print Scenario:
-.print Show only the first three books.
+.print Display books costing between Rs. 500 and Rs. 900,
+.print sorted from highest price to lowest.
 
 .print
 .print SQL Executed:
 .print ----------------------------------------------------------
 .print SELECT *
 .print FROM books
-.print LIMIT 3;
+.print WHERE price BETWEEN 500 AND 900
+.print ORDER BY price DESC;
 .print ----------------------------------------------------------
 
 SELECT *
 FROM books
-LIMIT 3;
+WHERE price BETWEEN 500 AND 900
+ORDER BY price DESC;
 
 .print
 .print What you learned:
-.print LIMIT restricts the number of rows returned.
+.print SQL queries become powerful by combining multiple clauses.
 
 .print
 .print ==========================================================
-.print Mini Challenge
+.print Final Mini Challenge
 .print ==========================================================
 
-.print 1. Add one new book.
-.print 2. Update the price of one book.
-.print 3. Display books costing more than 600.
-.print 4. Sort books by title.
-.print 5. Display only 2 books.
+.print 1. Count all books costing less than Rs. 700.
+.print 2. Find the average price of books between Rs. 500 and Rs. 900.
+.print 3. Display the cheapest book.
+.print 4. Display the most expensive book.
+.print 5. Show books whose title contains 'SQL'.
+.print 6. Sort books alphabetically.
+.print 7. Display only the first 2 books after sorting by price.
 
 .print
-.print ===== End of lesson21a_exercise1.sql =====
+.print ===== End of lesson21d_practice-exercises-16-20.sql =====

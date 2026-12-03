@@ -27,8 +27,8 @@ There are two learners:
 
 - VS Code
 - SQLite Terminal / Shell
-- Lesson files (`lesson01.sql`, `lesson02.sql`, etc.)
-- Persistent database file: `school.db`
+- Lesson files use descriptive names, for example `sql/lesson01_create-students-table.sql` and `sql/lesson02_insert-records.sql`.
+- Persistent database file: `databases/school.db`
 
 ## Standard Workflow
 
@@ -39,11 +39,11 @@ There are two learners:
 
 3. Open the database:
 
-   .open school.db
+   .open databases/school.db
 
 4. Run lesson files:
 
-   .read lessonXX.sql
+   .read sql/lesson01_create-students-table.sql
 
 5. Verify your work using:
 
@@ -112,81 +112,16 @@ The terminal should function as an interactive tutorial rather than simply displ
 
 ---
 
-# SQL Learning Roadmap
+# Learning Status and Curriculum References
 
-## Phase 1 – Foundations ✅
+Use [LESSON_INDEX.md](../Sql/Progress/LESSON_INDEX.md) for SQL lesson topics, filenames, and material availability. Use [LEARNING_PROGRESS.md](../Sql/Progress/LEARNING_PROGRESS.md) as the authoritative record of learner progress.
 
-1. SQL / SQLite / Database / Table / Row / Column
-2. CREATE TABLE
-3. INSERT INTO
-4. SELECT
-5. WHERE
-6. AND / OR / NOT
-7. Comparison Operators
-8. LIKE
-9. ORDER BY
-10. LIMIT
-11. DISTINCT
+Current summary:
 
----
-
-## Phase 2 – Summaries ✅
-
-12. Aggregate Functions
-13. GROUP BY
-14. HAVING
-15. NULL / IS NULL / IS NOT NULL
-
----
-
-## Phase 3 – Changing Data ✅
-
-16. UPDATE
-17. DELETE
-
----
-
-## Phase 4 – Changing Table Structure ✅
-
-18. ALTER TABLE
-19. ADD COLUMN
-20. RENAME COLUMN
-21. RENAME TABLE
-22. DROP TABLE
-
----
-
-## Phase 5 – Database Relationships (Current)
-
-23. Relationships ✅
-24. Foreign Keys ✅
-25. INNER JOIN
-26. LEFT JOIN
-27. SELF JOIN
-28. Subqueries
-29. Views
-30. Indexes
-31. Transactions
-
----
-
-# Current Progress
-
-Completed:
-
-- SQLite Lessons 1–25
-- Practice Set 1
-- CRUD Fundamentals
-- ALTER TABLE
-- DELETE
-- DROP TABLE
-- Relationships
-- Foreign Keys
-
-Current Focus:
-
-- JOINs
-- Relational Database Design
+- SQL Lessons 1-30 are completed; the SQL curriculum is paused after Lesson 30.
+- Python + SQLite Lesson 01 (connecting Python to SQLite) is completed.
+- Python + SQLite Lesson 02 (`execute()`) is the next learning step and is currently paused.
+- Flask + SQLite is planned after the Python + SQLite fundamentals; SQLAlchemy and further application development are later stages.
 
 ---
 

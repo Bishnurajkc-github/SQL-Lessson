@@ -31,6 +31,6 @@ Always:
 4. Explain why it worked.
 
 
-NOTE : to run sqlite in the terminal 
+NOTE : to run sqlite in the terminal
 # sqlite3
 ## .read+filename(lesson)

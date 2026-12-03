@@ -1,131 +1,145 @@
 .print
 .print ==========================================================
 .print SQLite Practice Set 1 (Lessons 1–21)
-.print File : lesson21c_exercise3.sql
-.print Exercises : 11–15
+.print File : lesson21b_practice-exercises-06-10.sql
+.print Exercises : 6–10
 .print ==========================================================
 
 .print
 .print ==========================================================
-.print Exercise 11 : COUNT()
+.print Exercise 6 : BETWEEN
 .print ==========================================================
 
 .print Scenario:
-.print Count how many books are stored in the table.
+.print Show books costing between Rs. 500 and Rs. 800.
 
 .print
 .print SQL Executed:
 .print ----------------------------------------------------------
-.print SELECT COUNT(*) AS Total_Books
-.print FROM books;
+.print SELECT *
+.print FROM books
+.print WHERE price BETWEEN 500 AND 800;
 .print ----------------------------------------------------------
 
-SELECT COUNT(*) AS Total_Books
-FROM books;
+SELECT *
+FROM books
+WHERE price BETWEEN 500 AND 800;
 
 .print
 .print What you learned:
-.print COUNT(*) counts the total number of rows.
+.print BETWEEN includes both the starting and ending values.
 
 .print
 .print ==========================================================
-.print Exercise 12 : SUM()
+.print Exercise 7 : LIKE
 .print ==========================================================
 
 .print Scenario:
-.print Find the total price of all books.
+.print Show books where the author's name starts with 'D'.
 
 .print
 .print SQL Executed:
 .print ----------------------------------------------------------
-.print SELECT SUM(price) AS Total_Price
-.print FROM books;
+.print SELECT *
+.print FROM books
+.print WHERE author LIKE 'D%%';
 .print ----------------------------------------------------------
 
-SELECT SUM(price) AS Total_Price
-FROM books;
+SELECT *
+FROM books
+WHERE author LIKE 'D%';
 
 .print
 .print What you learned:
-.print SUM() adds all values in a numeric column.
+.print LIKE searches for matching text patterns.
+.print % represents zero or more characters.
 
 .print
 .print ==========================================================
-.print Exercise 13 : AVG()
+.print Exercise 8 : AND
 .print ==========================================================
 
 .print Scenario:
-.print Find the average price of all books.
+.print Show books costing Rs. 500 or more but less than Rs. 800.
 
 .print
 .print SQL Executed:
 .print ----------------------------------------------------------
-.print SELECT AVG(price) AS Average_Price
-.print FROM books;
+.print SELECT *
+.print FROM books
+.print WHERE price >= 500
+.print AND price < 800;
 .print ----------------------------------------------------------
 
-SELECT AVG(price) AS Average_Price
-FROM books;
+SELECT *
+FROM books
+WHERE price >= 500
+AND price < 800;
 
 .print
 .print What you learned:
-.print AVG() calculates the average value.
+.print AND requires every condition to be true.
 
 .print
 .print ==========================================================
-.print Exercise 14 : MIN()
+.print Exercise 9 : OR
 .print ==========================================================
 
 .print Scenario:
-.print Find the cheapest book price.
+.print Show books costing exactly Rs. 400 OR Rs. 850.
 
 .print
 .print SQL Executed:
 .print ----------------------------------------------------------
-.print SELECT MIN(price) AS Lowest_Price
-.print FROM books;
+.print SELECT *
+.print FROM books
+.print WHERE price = 400
+.print OR price = 850;
 .print ----------------------------------------------------------
 
-SELECT MIN(price) AS Lowest_Price
-FROM books;
+SELECT *
+FROM books
+WHERE price = 400
+OR price = 850;
 
 .print
 .print What you learned:
-.print MIN() returns the smallest value.
+.print OR requires only one condition to be true.
 
 .print
 .print ==========================================================
-.print Exercise 15 : MAX()
+.print Exercise 10 : DISTINCT
 .print ==========================================================
 
 .print Scenario:
-.print Find the most expensive book price.
+.print Show all different book prices.
 
 .print
 .print SQL Executed:
 .print ----------------------------------------------------------
-.print SELECT MAX(price) AS Highest_Price
+.print SELECT DISTINCT price
 .print FROM books;
 .print ----------------------------------------------------------
 
-SELECT MAX(price) AS Highest_Price
+SELECT DISTINCT price
 FROM books;
 
 .print
 .print What you learned:
-.print MAX() returns the largest value.
+.print DISTINCT removes duplicate values from the result.
 
 .print
 .print ==========================================================
 .print Mini Challenge
 .print ==========================================================
 
-.print 1. Insert one more book costing Rs. 900.
-.print 2. Run COUNT(*).
-.print 3. Run SUM(price).
-.print 4. Run AVG(price).
-.print 5. Run MIN(price).
-.print 6. Run MAX(price).
+.print 1. Insert two new books with the same price.
+.print 2. Run SELECT price FROM books;
+.print 3. Run SELECT DISTINCT price FROM books;
+.print 4. Find books where the author's name ends with 'n'.
+.print 5. Find books where the author's name contains 'own'.
+.print 6. Display books costing between Rs. 400 and Rs. 700.
+.print 7. Sort the result from highest price to lowest.
 
 .print
-.print ===== End of lesson21c_exercise3.sql =====
+.print ===== End of lesson21b_practice-exercises-06-10.sql =====

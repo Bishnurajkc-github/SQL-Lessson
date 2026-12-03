@@ -1,149 +1,131 @@
 .print
 .print ==========================================================
 .print SQLite Practice Set 1 (Lessons 1–21)
-.print File : lesson21d_exercise4.sql
-.print Exercises : 16–20
+.print File : lesson21c_practice-exercises-11-15.sql
+.print Exercises : 11–15
 .print ==========================================================
 
 .print
 .print ==========================================================
-.print Exercise 16 : WHERE + COUNT()
+.print Exercise 11 : COUNT()
 .print ==========================================================
 
 .print Scenario:
-.print Count how many books cost Rs. 600 or more.
+.print Count how many books are stored in the table.
 
 .print
 .print SQL Executed:
 .print ----------------------------------------------------------
-.print SELECT COUNT(*) AS Expensive_Books
-.print FROM books
-.print WHERE price >= 600;
+.print SELECT COUNT(*) AS Total_Books
+.print FROM books;
 .print ----------------------------------------------------------
 
-SELECT COUNT(*) AS Expensive_Books
-FROM books
-WHERE price >= 600;
+SELECT COUNT(*) AS Total_Books
+FROM books;
 
 .print
 .print What you learned:
-.print Aggregate functions can be combined with WHERE.
+.print COUNT(*) counts the total number of rows.
 
 .print
 .print ==========================================================
-.print Exercise 17 : WHERE + AVG()
+.print Exercise 12 : SUM()
 .print ==========================================================
 
 .print Scenario:
-.print Find the average price of books costing Rs. 600 or more.
+.print Find the total price of all books.
+
+.print
+.print SQL Executed:
+.print ----------------------------------------------------------
+.print SELECT SUM(price) AS Total_Price
+.print FROM books;
+.print ----------------------------------------------------------
+
+SELECT SUM(price) AS Total_Price
+FROM books;
+
+.print
+.print What you learned:
+.print SUM() adds all values in a numeric column.
+
+.print
+.print ==========================================================
+.print Exercise 13 : AVG()
+.print ==========================================================
+
+.print Scenario:
+.print Find the average price of all books.
 
 .print
 .print SQL Executed:
 .print ----------------------------------------------------------
 .print SELECT AVG(price) AS Average_Price
-.print FROM books
-.print WHERE price >= 600;
+.print FROM books;
 .print ----------------------------------------------------------
 
 SELECT AVG(price) AS Average_Price
-FROM books
-WHERE price >= 600;
+FROM books;
 
 .print
 .print What you learned:
-.print Aggregate functions work on filtered rows.
+.print AVG() calculates the average value.
 
 .print
 .print ==========================================================
-.print Exercise 18 : ORDER BY + LIMIT
+.print Exercise 14 : MIN()
 .print ==========================================================
 
 .print Scenario:
-.print Display the most expensive book.
+.print Find the cheapest book price.
 
 .print
 .print SQL Executed:
 .print ----------------------------------------------------------
-.print SELECT *
-.print FROM books
-.print ORDER BY price DESC
-.print LIMIT 1;
+.print SELECT MIN(price) AS Lowest_Price
+.print FROM books;
 .print ----------------------------------------------------------
 
-SELECT *
-FROM books
-ORDER BY price DESC
-LIMIT 1;
+SELECT MIN(price) AS Lowest_Price
+FROM books;
 
 .print
 .print What you learned:
-.print ORDER BY and LIMIT together help find top or bottom records.
+.print MIN() returns the smallest value.
 
 .print
 .print ==========================================================
-.print Exercise 19 : LIKE + ORDER BY
+.print Exercise 15 : MAX()
 .print ==========================================================
 
 .print Scenario:
-.print Display books whose title contains the word 'Python'.
+.print Find the most expensive book price.
 
 .print
 .print SQL Executed:
 .print ----------------------------------------------------------
-.print SELECT *
-.print FROM books
-.print WHERE title LIKE '%%Python%%'
-.print ORDER BY title;
+.print SELECT MAX(price) AS Highest_Price
+.print FROM books;
 .print ----------------------------------------------------------
 
-SELECT *
-FROM books
-WHERE title LIKE '%Python%'
-ORDER BY title;
+SELECT MAX(price) AS Highest_Price
+FROM books;
 
 .print
 .print What you learned:
-.print LIKE and ORDER BY are often used together when searching.
+.print MAX() returns the largest value.
 
 .print
 .print ==========================================================
-.print Exercise 20 : Combined Conditions
+.print Mini Challenge
 .print ==========================================================
 
-.print Scenario:
-.print Display books costing between Rs. 500 and Rs. 900,
-.print sorted from highest price to lowest.
+.print 1. Insert one more book costing Rs. 900.
+.print 2. Run COUNT(*).
+.print 3. Run SUM(price).
+.print 4. Run AVG(price).
+.print 5. Run MIN(price).
+.print 6. Run MAX(price).
 
 .print
-.print SQL Executed:
-.print ----------------------------------------------------------
-.print SELECT *
-.print FROM books
-.print WHERE price BETWEEN 500 AND 900
-.print ORDER BY price DESC;
-.print ----------------------------------------------------------
-
-SELECT *
-FROM books
-WHERE price BETWEEN 500 AND 900
-ORDER BY price DESC;
-
-.print
-.print What you learned:
-.print SQL queries become powerful by combining multiple clauses.
-
-.print
-.print ==========================================================
-.print Final Mini Challenge
-.print ==========================================================
-
-.print 1. Count all books costing less than Rs. 700.
-.print 2. Find the average price of books between Rs. 500 and Rs. 900.
-.print 3. Display the cheapest book.
-.print 4. Display the most expensive book.
-.print 5. Show books whose title contains 'SQL'.
-.print 6. Sort books alphabetically.
-.print 7. Display only the first 2 books after sorting by price.
-
-.print
-.print ===== End of lesson21d_exercise4.sql =====
+.print ===== End of lesson21c_practice-exercises-11-15.sql =====

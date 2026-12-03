@@ -1,26 +1,76 @@
-# share_docs.ps1    ...>> This is Powershell cmd (.\share_docs.ps1)
-# Run this from your project root.
-# It combines all .md files from the docs folder into one text file for easy sharing with ChatGPT.
+# Run this script from the project root.
+# It combines Markdown files under docs/ into one UTF-8 text export.
 
-$docsPath = ".\docs"
-$outputFile = ".\all_docs_for_chatgpt.txt"
+$ErrorActionPreference = 'Stop'
 
-if (-not (Test-Path $docsPath)) {
-    Write-Host "docs folder not found at $docsPath"
-    exit
+$projectRoot = (Get-Location).Path
+$docsPath = Join-Path $projectRoot 'docs'
+$outputPath = Join-Path $projectRoot 'all_docs_for_chatgpt.txt'
+
+if (-not (Test-Path -LiteralPath $docsPath -PathType Container)) {
+    throw "docs folder not found at $docsPath"
 }
 
-# Clear old export file if it exists
-Remove-Item $outputFile -ErrorAction SilentlyContinue
+$docsRoot = (Resolve-Path -LiteralPath $docsPath).Path.TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar)
+$markdownFiles = @(Get-ChildItem -LiteralPath $docsRoot -Filter '*.md' -File -Recurse | Sort-Object -Property FullName)
 
-Get-ChildItem "$docsPath\*.md" | Sort-Object Name | ForEach-Object {
-    Add-Content $outputFile "`n`n=================================================="
-    Add-Content $outputFile "FILE: $($_.Name)"
-    Add-Content $outputFile "=================================================="
-    Get-Content $_.FullName | Add-Content $outputFile
+if ($markdownFiles.Count -eq 0) {
+    throw "No Markdown files found under $docsRoot. The existing export was not changed."
 }
 
-Write-Host ""
-Write-Host "Done. Created: $outputFile"
-Write-Host "Opening file..."
-notepad $outputFile
+$outputDirectory = Split-Path -Parent $outputPath
+$runId = [guid]::NewGuid().ToString('N')
+$tempOutputPath = Join-Path $outputDirectory ".all_docs_for_chatgpt.$runId.tmp"
+$backupPath = Join-Path $outputDirectory "all_docs_for_chatgpt.$runId.bak"
+$utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+$writer = $null
+
+try {
+    $writer = [System.IO.StreamWriter]::new($tempOutputPath, $false, $utf8NoBom)
+    try {
+        foreach ($file in $markdownFiles) {
+            $relativePath = $file.FullName.Substring($docsRoot.Length).TrimStart([char[]]@('\', '/'))
+            $content = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8
+
+            $writer.WriteLine()
+            $writer.WriteLine('==================================================')
+            $writer.WriteLine("FILE: $relativePath")
+            $writer.WriteLine('==================================================')
+            $writer.WriteLine()
+            $writer.Write($content)
+
+            if (-not $content.EndsWith("`n")) {
+                $writer.WriteLine()
+            }
+        }
+
+        $writer.Flush()
+    }
+    finally {
+        if ($null -ne $writer) {
+            $writer.Dispose()
+        }
+    }
+
+    if (-not (Test-Path -LiteralPath $tempOutputPath -PathType Leaf) -or (Get-Item -LiteralPath $tempOutputPath).Length -eq 0) {
+        throw 'The temporary export was not generated successfully. The existing export was not changed.'
+    }
+
+    if (Test-Path -LiteralPath $outputPath -PathType Leaf) {
+        [System.IO.File]::Replace($tempOutputPath, $outputPath, $backupPath)
+        Write-Host "Previous export backed up to: $backupPath"
+    }
+    else {
+        [System.IO.File]::Move($tempOutputPath, $outputPath)
+    }
+
+    Write-Host ''
+    Write-Host "Done. Created: $outputPath"
+    Write-Host 'Opening file...'
+    notepad $outputPath
+}
+finally {
+    if (Test-Path -LiteralPath $tempOutputPath -PathType Leaf) {
+        Remove-Item -LiteralPath $tempOutputPath -Force -ErrorAction SilentlyContinue
+    }
+}

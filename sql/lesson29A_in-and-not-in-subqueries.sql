@@ -517,15 +517,3 @@ FROM lesson29a_enrollments
 .print "=========================================================="
 .print "          LESSON 29A COMPLETE!"
 .print "=========================================================="
-
-````
-
-**One last important point:** your terminal command is fine:
-
-```text
-.read sql\lesson29A_IN&Not-subquery.sql
-````
-
-The error was caused by the ` ```sql` text being physically inside the file, not by your `.read` command or the SQL itself. Your uploaded terminal output confirms that SQLite was literally trying to parse ` ```sql` as the first SQL statement.
-
-After replacing the file, run the same `.read` command. You should now get the table-formatted data throughout the lesson.

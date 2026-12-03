@@ -1,1426 +1,1537 @@
 
+==================================================
+FILE: Core\AI_CONTEXT.md
+==================================================
 
-==================================================
-FILE: AI_CONTEXT.md
-==================================================
 # AI_CONTEXT.md – SQL Learning (Parent & Daughter)
 
-## Purpose
+# Purpose
 
 This project is for learning **SQL using SQLite from the absolute beginning**.
 
 There are two learners:
 
-* **Parent:** learning SQL first to build a strong foundation for future **Python + SQLite + Flask** projects, and to confidently teach the daughter.
-* **Daughter:** studying SQLite as part of **Grade 10 computer science**, where school teaching is more theory-based, so this project adds practical understanding.
+- **Parent:** Learning SQL first to build a strong foundation for future **Python + SQLite + Flask** projects, and to confidently teach the daughter.
+- **Daughter:** Studying SQLite as part of **Grade 10 Computer Science**, where school teaching is more theory-based, so this project adds practical understanding.
 
 ---
 
-## Main Learning Goals
+# Main Learning Goals
 
-* Understand SQL concepts instead of memorizing syntax.
-* Learn by creating tables, inserting data, querying data, and later modifying it safely.
-* Build confidence through repeated hands-on practice.
-* Progress from beginner to intermediate SQL in a structured order.
-* Connect SQLite learning to future Flask, CRUD, and database work.
-
----
-
-## Practice Environment
-
-### Current setup
-
-* **VS Code**
-* **SQLite terminal / shell**
-* lesson files such as `lesson01.sql`, `lesson02.sql`, etc.
-* persistent database file: `school.db`
-
-### Standard workflow
-
-1. Open **PowerShell** in the project folder.
-2. Run `sqlite3`
-3. Open the real database with `.open school.db`
-4. Run lesson files with `.read lesson01.sql`, `.read lesson02.sql`, etc.
-5. Verify with `.databases`, `.tables`, `.schema students`, and `SELECT * FROM students;`
+- Understand SQL concepts instead of memorizing syntax.
+- Build confidence through repeated hands-on practice.
+- Progress from beginner to intermediate SQL in a structured order.
+- Learn how SQLite connects with Python, Flask, SQLAlchemy, and real web applications.
+- Develop practical skills useful for future freelance and full-stack development.
 
 ---
 
-# SQL Learning Roadmap (Beginner SQLite)
+# Practice Environment
 
-## Phase 1 – Foundations
-1. SQL / SQLite / database / table / row / column
-2. `CREATE TABLE`
-3. `INSERT INTO`
-4. `SELECT`
-5. `WHERE`
-6. `AND`, `OR`, `NOT`
-7. comparison operators (`=`, `>`, `<`, `>=`, `<=`, `<>`)
-8. `LIKE`
-9. `ORDER BY`
-10. `LIMIT`
-11. `DISTINCT`
+## Current Setup
 
-## Phase 2 – Summaries and grouped results
-12. aggregate functions
-13. `GROUP BY`
-14. `HAVING`
-15. `NULL`, `IS NULL`, `IS NOT NULL`
+- VS Code
+- SQLite Terminal / Shell
+- Lesson files use descriptive names, for example `sql/lesson01_create-students-table.sql` and `sql/lesson02_insert-records.sql`.
+- Persistent database file: `databases/school.db`
 
-## Phase 3 – Changing data safely
-16. `UPDATE`
-17. `DELETE`
-
-## Phase 4 – Changing table structure
-18. `ALTER TABLE`
-19. `ADD COLUMN`
-20. `RENAME COLUMN`
-21. `RENAME TABLE` + `DROP TABLE`
-
----
-
-# What comes after Lesson 21? (Glimpse only)
-
-After the beginner roadmap, the next stage can move into intermediate SQL and real project use:
-
-* revision mini-projects
-* table relationships and foreign keys
-* joins
-* SQLite with Python
-* SQLite in Flask
-* later SQLAlchemy
-
-
-==================================================
-FILE: LEARNING_LOG.md
-==================================================
-# LEARNING_LOG.md – SQL Learning (Parent & Daughter)
-
-This file is a running record of what was learned, what caused confusion, what mistakes happened, and what to revise later.
-
----
-
-# 2026-07-02 – Project Setup + SQL Foundation Rebuild
-
-## What we did
-
-* Set up and tested the SQLite workflow in VS Code / terminal.
-* Confirmed that SQLite opens successfully with `sqlite3`.
-* Confirmed that `school.db` can be opened.
-* Confirmed that the `students` table exists.
-* Discussed a clean lesson workflow using `lesson01.sql`, `lesson02.sql`, etc.
-
-## Important thing learned today
-
-SQLite shell commands like `.read` and `.tables` must be run inside SQLite, not directly in PowerShell.
-
----
-
-# 2026-07-05 – Beginner SQLite Roadmap Standardized
-
-## Confirmed beginner lesson order
-
-### Phase 1 – Foundations
-1. SQL / SQLite / database / table / row / column
-2. `CREATE TABLE`
-3. `INSERT INTO`
-4. `SELECT`
-5. `WHERE`
-6. `AND`, `OR`, `NOT`
-7. comparison operators
-8. `LIKE`
-9. `ORDER BY`
-10. `LIMIT`
-11. `DISTINCT`
-
-### Phase 2 – Summaries and grouped results
-12. aggregate functions
-13. `GROUP BY`
-14. `HAVING`
-15. `NULL`, `IS NULL`, `IS NOT NULL`
-
-### Phase 3 – Changing data
-16. `UPDATE`
-17. `DELETE`
-
-### Phase 4 – Structure changes
-18. `ALTER TABLE`
-19. `ADD COLUMN`
-20. `RENAME COLUMN`
-21. `RENAME TABLE` + `DROP TABLE`
-
-
-# 2026-07-07 – Phase 2 Completed (Lessons 12–15)
-
-## What we did
-
-Completed the full Phase 2 section of the beginner SQLite roadmap:
-
-* Lesson 12 – aggregate functions
-* Lesson 13 – `GROUP BY`
-* Lesson 14 – `HAVING`
-* Lesson 15 – `NULL`, `IS NULL`, `IS NOT NULL`
-
-## Important table upgrade done before Phase 2 practice
-
-Created and ran `lesson11a.sql` to improve the `students` table for better SQL practice.
-
-### Changes made to the table
-
-Added two new columns:
-
-* `city TEXT`
-* `marks INTEGER`
-
-### Resulting table structure
-
-`students(id, name, age, class, city, marks)`
-
-### Data improvement
-
-* existing 5 student rows were updated with city and marks
-* more student rows were inserted
-* one row was intentionally kept with `NULL` values for `city` and `marks` so that Lesson 15 could be practiced properly
-
-## Important things learned in Phase 2
-
-### Lesson 12 – Aggregate functions
-
-Learned how to summarize rows using:
-
-* `COUNT()`
-* `MIN()`
-* `MAX()`
-* `AVG()`
-
-Also practiced combining aggregate functions with `WHERE`.
-
-### Lesson 13 – `GROUP BY`
-
-Learned how to group rows by a column and then calculate summaries for each group, such as:
-
-* number of students in each class
-* number of students in each city
-* average marks in each class
-* highest marks in each city
-
-### Lesson 14 – `HAVING`
-
-Learned the difference between:
-
-* `WHERE` → filters rows before grouping
-* `HAVING` → filters grouped results after grouping
-
-### Lesson 15 – `NULL`
-
-Learned that `NULL` means missing / unknown value, and that SQL uses:
-
-* `IS NULL`
-* `IS NOT NULL`
-
-instead of `= NULL`.
-
-## Current status after this session
-
-Completed beginner SQLite **Phase 2** successfully.
-
-Next lesson:
-
-* Lesson 16 – `UPDATE`
-
-# 2026-07-08 – Phase 3 Started and Lessons 16–17 Completed
-
-## What we did
-
-Completed the first two “data change” lessons in the beginner SQLite roadmap:
-
-* Lesson 16 – `UPDATE`
-* Lesson 17 – `DELETE`
-
-Also created a short full revision lesson covering **Lessons 1–17** so the whole beginner path can be reviewed quickly and taught back more easily.
-
----
-
-## Main concepts learned
-
-### Lesson 16 – `UPDATE`
-
-Learned how to change existing values in rows using:
-
-```sql
-UPDATE students
-SET city = 'Lalitpur'
-WHERE id = 3;
-```
-
-Key ideas:
-
-* `SET` decides which column value changes
-* `WHERE` decides which row(s) change
-* `UPDATE` without `WHERE` can change many or all rows
-* `UPDATE` can also be used to fill or restore `NULL` values
-
-### Lesson 17 – `DELETE`
-
-Learned how to remove row(s) from a table using:
-
-```sql
-DELETE FROM students
-WHERE id = 8;
-```
-
-Key ideas:
-
-* `DELETE` removes full rows, not just one column
-* `WHERE` decides which row(s) are removed
-* `DELETE` without `WHERE` can remove all rows in the table
-
----
-
-## Important practice incident and correction
-
-During Lesson 16 practice, the row with `id = 11`—which had been intentionally kept as a `NULL` practice row—was accidentally changed so that:
-
-* `city` became `Lalitpur`
-* `marks` became `100`
-
-That row was then corrected back to its intended state with:
-
-```sql
-UPDATE students
-SET city = NULL,
-    marks = NULL
-WHERE id = 11;
-```
-
-This was a useful reminder that practice rows should be protected when they are being kept for later lessons.
-
----
-
-## Important safety habit reinforced
-
-For both `UPDATE` and `DELETE`, the safe workflow is:
-
-1. `SELECT` first to see which row(s) match
-2. run `UPDATE` or `DELETE`
-3. `SELECT` again to verify the result
-
-That habit matters because Phase 3 commands can change or remove data permanently from the practice table.
-
----
-
-## Teaching / revision outcome
-
-After learning Lessons 16 and 17, I taught the concepts to my daughter and she understood them well.
-
-To support revision and teaching, I also created a **short full SQLite revision lesson covering Lessons 1–17** using the same `students` table throughout. The goal of that revision lesson is to help both of us quickly visualize the full beginner journey from:
-
-* creating a table
-* inserting rows
-* selecting and filtering data
-* grouping and summarizing
-* handling `NULL`
-* updating rows
-* deleting rows
-
----
-
-## What to revise later
-
-* the difference between **changing a value** (`UPDATE`) and **removing a row** (`DELETE`)
-* when to use `IS NULL` in conditions versus `SET column = NULL` in an `UPDATE`
-* why Phase 3 commands need extra care because they affect existing practice data
-
----
-
-## Next step
-
-Continue to **Lesson 18 – `ALTER TABLE`**.
-
-
-
-==================================================
-FILE: PROJECT_HISTORY.md
-==================================================
-# PROJECT_HISTORY.md – SQL Learning (Parent & Daughter)
-
-This file tracks major progress milestones in the project.
-
----
-
-## 2026-07-02 – Project Started / SQL Learning Structure Set Up
-
-Defined this project as a long-term SQL learning project for two purposes:
-
-1. Build a strong SQL foundation for later Python, Flask, and SQLite work.
-2. Support a Grade 10 daughter with practical SQLite exercises beyond school theory.
-
----
-
-## 2026-07-05 – Beginner SQLite Roadmap Standardized
-
-The beginner roadmap is standardized as a Lesson 01–21 sequence, ending with `DROP TABLE`.
-
-## 2026-07-07 – Students Table Upgraded + Phase 2 Completed
-
-Added a support file `lesson11a.sql` to improve the practice table before Phase 2 lessons.
-
-### Table upgrade summary
-
-The `students` table was expanded from:
-
-* `id, name, age, class`
-
-to:
-
-* `id, name, age, class, city, marks`
-
-This was done so that aggregate functions, grouping, `HAVING`, and `NULL` practice would be more meaningful.
-
-### Phase 2 completion
-
-Completed:
-
-* Lesson 12 – aggregate functions
-* Lesson 13 – `GROUP BY`
-* Lesson 14 – `HAVING`
-* Lesson 15 – `NULL`, `IS NULL`, `IS NOT NULL`
-
-The project is now ready to move into **Phase 3 – Changing data safely**:
-
-* Lesson 16 – `UPDATE`
-* Lesson 17 – `DELETE`
-
-
-## 2026-07-08 – Phase 3 Started and Lessons 16–17 Completed
-
-Completed the first two Phase 3 lessons of the beginner SQLite roadmap.
-
-### Lessons completed
-
-* Lesson 16 – `UPDATE`
-* Lesson 17 – `DELETE`
-
-### Milestone details
-
-* practiced updating one row, multiple columns, and restoring `NULL` values
-* practiced deleting rows safely with `WHERE`
-* reinforced the habit of checking with `SELECT` before running `UPDATE` or `DELETE`
-* corrected the special `NULL` practice row (`id = 11`) back to `city = NULL` and `marks = NULL` after it was accidentally changed during practice
-
-### Teaching milestone
-
-The material from Lessons 16 and 17 was taught back to the daughter successfully, and a short **Lessons 1–17 full revision lesson** was created to help with quick review and teaching.
-
-### New current status
-
-* Beginner roadmap completed through **Lesson 17**
-* Next planned lesson: **Lesson 18 – `ALTER TABLE`**
-
-
-
-==================================================
-FILE: PROJECT_NOTES.md
-==================================================
-# PROJECT_NOTES.md – SQL Learning Project
-
-This file stores reusable notes, commands, reminders, and project-level guidance.
-
----
-
-# Standard SQLite Workflow
+## Standard Workflow
 
 1. Open PowerShell in the project folder.
-2. Run `sqlite3`
-3. Inside SQLite, open the project database with `.open school.db`
-4. Run the lesson file, for example `.read lesson01.sql`
-5. Verify results with `.tables`, `.schema students`, and `SELECT * FROM students;`
+2. Run:
+
+   sqlite3
+
+3. Open the database:
+
+   .open databases/school.db
+
+4. Run lesson files:
+
+   .read sql/lesson01_create-students-table.sql
+
+5. Verify your work using:
+
+   - .databases
+   - .tables
+   - .schema table_name
+   - SELECT statements
 
 ---
 
-# Useful SQLite Commands
+# Teaching Preferences
 
-```powershell
-sqlite3
-```
+Teach one concept at a time.
 
-```sql
-.open school.db
-.databases
-.tables
-.schema students
-SELECT * FROM students;
-.quit
-```
-# Create SQL Lesson Files from PowerShell
+Always prioritize **understanding before memorization**.
 
-Project folder:
+For every lesson:
 
-```powershell
-D:\SQL-LEARNING
-```
+1. Explain the concept.
+2. Explain why it is useful.
+3. Demonstrate with runnable SQL.
+4. Observe the output.
+5. Explain why the output appeared.
+6. Connect the concept with real applications.
 
-If PowerShell is already open in this folder:
+Whenever appropriate, connect SQL concepts with:
 
-```powershell
-PS D:\SQL-LEARNING>
-```
-
-run this command to create `lesson11.sql` to `lesson22.sql`:
-
-```powershell
-11..22 | ForEach-Object { New-Item -Path "lesson$_.sql" -ItemType File }
-```
-
-To confirm the files were created:
-
-```powershell
-Get-ChildItem lesson*.sql 
-
-or
-
-dir
-```
----
-
-# Students Table Upgrade Note
-
-Before starting Phase 2, the original `students` table was upgraded through `lesson11a.sql` so later lessons would be more realistic.
-
-## Original table
-
-* `id`
-* `name`
-* `age`
-* `class`
-
-## Upgraded table
-
-* `id`
-* `name`
-* `age`
-* `class`
-* `city`
-* `marks`
-
-## Why the upgrade was done
-
-The original 4-column table was enough for early beginner lessons, but it was too limited for:
-
-* aggregate functions
-* `GROUP BY`
-* `HAVING`
-* `NULL`
-* later `UPDATE` / `DELETE` practice
-
-Adding `city` and `marks`, plus extra rows, made the dataset more useful for realistic SQL practice.
-
-## Important note
-
-`lesson11a.sql` is a support / upgrade file, not a core beginner roadmap lesson.
-It exists to improve the practice database before Lessons 12–21.
-
-# Phase 3 safety rule
-
-Before running `UPDATE` or `DELETE`, use this mini workflow:
-
-1. `SELECT` first to see which rows match
-2. run `UPDATE` or `DELETE`
-3. `SELECT` again to verify the result
-
-This should now be treated as a standard habit for all Phase 3 practice.
+- Python
+- Flask
+- SQLAlchemy
+- Real-world database design
 
 ---
 
-# Current teaching / revision assets
+# SQL Practice File Standard
 
-Useful teaching pieces already created in this project:
+Every SQL practice file should follow this structure:
 
-* Lesson explanations up to Lesson 17
-* daughter-friendly teaching explanation for Lessons 16 and 17
-* a short full revision lesson covering Lessons 1–17 using the same `students` table throughout
-
-These are useful before starting Phase 4.
-
-
-## Phase 3 – Data changes
-
-16. `UPDATE`
-17. `DELETE`
-
-## Phase 4 – Structure changes
-
-18. `ALTER TABLE`
-19. `ADD COLUMN`
-20. `RENAME COLUMN`
-21. `RENAME TABLE` + `DROP TABLE`
-
-
-
-==================================================
-FILE: PROJECT_TOOLS.md
-==================================================
-# Project Tools & Workflow Reference
-
-This file is a practical reference for helper scripts, common terminal commands, and the basic workflow I use in this project.
-The goal is to reduce repeated thinking, keep project context organized, and make it easier to continue work after a break.
+1. Lesson / Exercise Title
+2. Scenario
+3. SQL Executed (printed before execution)
+4. Query Result (table or error shown immediately after execution)
+5. Explanation of the Result
+6. What You Learned
+7. Mini Challenge (when appropriate)
+8. Flask / Real-World Connection (when appropriate)
 
 ---
 
-# 1) Project structure for notes and tools
+# Terminal Teaching Standard
+
+Use `.print` statements throughout every lesson.
+
+The terminal itself should become a complete learning guide.
+
+A learner should understand:
+
+- What SQL is being executed.
+- Why it is being executed.
+- What output it produced.
+- Why that output appeared.
+
+without constantly switching back to the lesson file.
+
+The terminal should function as an interactive tutorial rather than simply displaying SQL results.
+
+---
+
+# Learning Status and Curriculum References
+
+Use [LESSON_INDEX.md](../Sql/Progress/LESSON_INDEX.md) for SQL lesson topics, filenames, and material availability. Use [LEARNING_PROGRESS.md](../Sql/Progress/LEARNING_PROGRESS.md) as the authoritative record of learner progress.
+
+Current summary:
+
+- SQL Lessons 1-30 are completed; the SQL curriculum is paused after Lesson 30.
+- Python + SQLite Lesson 01 (connecting Python to SQLite) is completed.
+- Python + SQLite Lesson 02 (`execute()`) is the next learning step and is currently paused.
+- Flask + SQLite is planned after the Python + SQLite fundamentals; SQLAlchemy and further application development are later stages.
+
+---
+
+# Learning Strategy
+
+Do not rush through SQL syntax.
+
+Understand how relational databases work first.
+
+Once SQL concepts are strong, continue with:
+
+SQLite
+
+↓
+
+Python + SQLite
+
+↓
+
+Flask + SQLite
+
+↓
+
+SQLAlchemy
+
+↓
+
+PostgreSQL
+
+↓
+
+MongoDB
+
+↓
+
+React
+
+↓
+
+Deployment
+
+↓
+
+Django
+
+---
+
+# Documentation Organization
+
+Maintain documentation in topic-based folders.
 
 Recommended structure:
 
-```text
-my_flask_project/
-├─ app.py
-├─ share_docs.ps1
-├─ requirements.txt
-├─ docs/
-│  ├─ ai_context.md
-│  ├─ learning_log.md
-│  ├─ project_history.md
-│  ├─ roadmap.md
-│  ├─ notes.md
-│  └─ project_tools.md
-├─ templates/
-├─ static/
-├─ instance/
-└─ ...
-```
+docs/
 
-## Purpose of the important parts
+├── AI_CONTEXT.md
+├── LEARNING_PROGRESS.md
+├── ROADMAP.md
+│
+├── sql/
+├── python/
+├── flask/
+├── git/
+├── javascript/
+├── react/
+├── mongodb/
+├── deployment/
+└── projects/
 
-### `docs/`
+Each technology should eventually contain:
 
-Stores project notes and context files:
-
-* **`ai_context.md`** → current project state, features, structure, conventions, what ChatGPT should know quickly
-* **`learning_log.md`** → what I learned, what confused me, what I completed, next practice focus
-* **`project_history.md`** → major project changes and milestones
-* **`roadmap.md`** → feature/task roadmap and order of learning/building
-* **`notes.md`** → extra rough notes, reminders, questions, snippets, observations
-* **`project_tools.md`** → this file; reference for scripts, commands, and workflow
-
-### `share_docs.ps1`
-
-A PowerShell helper script stored in the **project root**.
-It combines all the Markdown files inside `docs/` into one text file so I can quickly paste the full project context into ChatGPT.
+- Notes
+- Progress
+- Quick Reference
+- Practice Files
 
 ---
 
-# 2) `share_docs.ps1`
+# Long-Term Objective
 
-## Purpose
+Become a practical Full-Stack Web Developer capable of:
 
-This script collects all `.md` files inside the `docs/` folder and combines them into one file:
+- Designing databases.
+- Building complete web applications.
+- Maintaining existing client websites.
+- Adding, removing, and modifying features confidently.
+- Understanding both frontend and backend development.
+- Completing freelance projects independently.
 
-```text
-all_docs_for_chatgpt.txt
-```
+The goal is not simply to complete tutorials, but to build lasting practical understanding that connects every technology naturally.
 
-It then opens that file in Notepad so I can copy everything and paste it into ChatGPT.
+==================================================
+FILE: Core\ROADMAP.md
+==================================================
 
-This is useful when I want to share:
+# Long-Term Technology Roadmap
 
-* project context
-* progress notes
-* learning log
-* roadmap
-* history
-* questions and reminders
+For current learner progress, see [LEARNING_PROGRESS.md](../Sql/Progress/LEARNING_PROGRESS.md).
 
-all at once.
+Python + SQLite Lesson 02 (`execute()`) is the next learning step. Resume this lesson rather than skipping it as you continue toward Flask and database integration.
 
----
+## Stages
 
-## Where the script should be stored
+1. Python fundamentals revision.
+2. Flask.
+3. SQLite, Python and Flask integration.
+4. SQLAlchemy.
+5. HTML, CSS and JavaScript.
+   - Optional extension: Bootstrap.
+6. APIs and backend development.
+7. PostgreSQL.
+8. React.
+9. Linux, deployment and production practices.
+10. Django.
 
-Store it in the **project root**, not inside `docs/`.
+## Final Goal
 
-Correct example:
+Become a practical Full-Stack Developer capable of building, maintaining, improving, and deploying real-world web applications.
 
-```text
-my_flask_project/
-├─ share_docs.ps1
-├─ docs/
-└─ ...
-```
+==================================================
+FILE: Core\SQL_TEACHING_STANDARDS.md
+==================================================
 
----
+# SQL_TEACHING_STANDARD.md
 
-## Important distinction: file vs command
+# Purpose
 
-### Script file
+This document defines how every SQL lesson should be taught.
 
-This is the actual file saved in the project root:
-
-```text
-share_docs.ps1
-```
-
-### Command used to run it
-
-This is typed in PowerShell:
-
-```powershell
-.\share_docs.ps1
-```
-
-The command is **not a file**. It simply tells PowerShell to run the script from the current folder.
+Its purpose is to ensure every lesson follows a consistent teaching style that emphasizes understanding, logical thinking, practical application, and long-term retention rather than memorization.
 
 ---
 
-## What `.\share_docs.ps1` means
+# Core Teaching Philosophy
 
-### `.\`
+Always prioritize understanding over memorizing SQL syntax.
 
-Means:
+Teach SQL as a way of thinking rather than a collection of commands.
 
-> “look in the current folder”
+Every lesson should help the learner understand:
 
-### `share_docs.ps1`
-
-Means:
-
-> “run the PowerShell script file with this name”
-
-So:
-
-```powershell
-.\share_docs.ps1
-```
-
-means:
-
-> “Run the file named `share_docs.ps1` from the current folder.”
+- What SQL is doing.
+- Why SQL is doing it.
+- What result SQL produced.
+- Why that result appeared.
+- How the concept connects to real applications.
 
 ---
 
-## How to run it
+# Teaching Principles
 
-### Step 1: open PowerShell in the project folder
+For every lesson:
+
+- Teach one concept at a time.
+- Never assume prior knowledge beyond completed lessons.
+- Build each lesson naturally from previous lessons.
+- Explain concepts before introducing syntax.
+- Encourage curiosity and logical thinking.
+- Reinforce learning through repetition and practical examples.
+
+---
+
+# Lesson Structure
+
+Every lesson should follow this sequence whenever appropriate.
+
+## 1. Lesson Title
+
+Clearly identify the lesson number and topic.
 
 Example:
 
-```powershell
-cd C:\Users\Bishnu\Desktop\my_flask_project
-```
-
-### Step 2: run the script
-
-```powershell
-.\share_docs.ps1
-```
+Lesson 26 – INNER JOIN
 
 ---
 
-## What the script does behind the scenes
+## 2. Scenario
 
-When run, it:
-
-1. checks the `docs/` folder
-2. finds all `.md` files
-3. reads the content of each file
-4. combines them into:
-
-   ```text
-   all_docs_for_chatgpt.txt
-   ```
-5. opens that file in Notepad
-
-This makes it easy to share all project notes in one go.
-
----
-
-# 3) Full code for `share_docs.ps1`
-
-Keep this code inside the file named `share_docs.ps1` in the project root:
-
-```powershell
-# share_docs.ps1
-# Run this from your project root.
-# It combines all .md files from the docs folder into one text file for easy sharing with ChatGPT.
-
-$docsPath = ".\docs"
-$outputFile = ".\all_docs_for_chatgpt.txt"
-
-if (-not (Test-Path $docsPath)) {
-    Write-Host "docs folder not found at $docsPath"
-    exit
-}
-
-# Clear old export file if it exists
-Remove-Item $outputFile -ErrorAction SilentlyContinue
-
-Get-ChildItem "$docsPath\*.md" | Sort-Object Name | ForEach-Object {
-    Add-Content $outputFile "`n`n=================================================="
-    Add-Content $outputFile "FILE: $($_.Name)"
-    Add-Content $outputFile "=================================================="
-    Get-Content $_.FullName | Add-Content $outputFile
-}
-
-Write-Host ""
-Write-Host "Done. Created: $outputFile"
-Write-Host "Opening file..."
-notepad $outputFile
-```
-
----
-
-# 4) How to share full project docs with ChatGPT
-
-## Recommended workflow
-
-### Step 1
-
-Go to the project folder in PowerShell:
-
-```powershell
-cd C:\Users\Bishnu\Desktop\my_flask_project
-```
-
-### Step 2
-
-Run:
-
-```powershell
-.\share_docs.ps1
-```
-
-### Step 3
-
-Notepad opens with `all_docs_for_chatgpt.txt`
-
-### Step 4
-
-Copy the content and paste it into ChatGPT.
-
----
-
-## When to use this
-
-Use this when:
-
-* ChatGPT needs the full project context
-* I have updated multiple docs files
-* I want help deciding the next project step
-* I want ChatGPT to review current progress and project notes together
-* I am returning to the project after a break and want a clean restart context
-
----
-
-# 5) Common Flask commands
-
-> Exact commands can vary depending on how the project is set up.
-> Keep only the ones I actually use often.
-
-## Activate virtual environment
-
-If using a virtual environment:
-
-```powershell
-.\venv\Scripts\activate
-```
-
-If the environment has a different name, replace `venv` with that folder name.
-
----
-
-## Run Flask app (common simple method)
-
-```powershell
-python app.py
-```
-
-Use this if the project is structured to run directly from `app.py`.
-
----
-
-## Flask CLI method (if configured)
-
-```powershell
-flask run
-```
-
-Sometimes this is used when `FLASK_APP` is configured or when the project follows the Flask CLI pattern.
-
----
-
-## Install requirements
-
-```powershell
-pip install -r requirements.txt
-```
-
-Use this when setting up the project on a new machine or after updating dependencies.
-
----
-
-## Freeze installed packages into requirements file
-
-```powershell
-pip freeze > requirements.txt
-```
-
-Use carefully. It writes the currently installed packages into `requirements.txt`.
-
----
-
-# 6) Common Git commands
-
-These are the Git commands I am most likely to use regularly in a small Flask project.
-
-## Check current status
-
-```powershell
-git status
-```
-
-Shows:
-
-* changed files
-* untracked files
-* staged files
-* current branch status
-
----
-
-## Add all changes
-
-```powershell
-git add .
-```
-
-Adds all current changes to staging.
-
-If I want to add only one file:
-
-```powershell
-git add path\to\file
-```
-
-Example:
-
-```powershell
-git add docs\learning_log.md
-```
-
----
-
-## Commit changes
-
-```powershell
-git commit -m "Write clear message here"
-```
-
-Example:
-
-```powershell
-git commit -m "Add blog card layout and update docs"
-```
-
----
-
-## Push to GitHub
-
-```powershell
-git push
-```
-
-If needed for first-time branch push:
-
-```powershell
-git push -u origin main
-```
-
----
-
-## Pull latest changes
-
-```powershell
-git pull
-```
-
-Use this before working if the project is being updated elsewhere.
-
----
-
-## See commit history
-
-```powershell
-git log --oneline
-```
-
-Useful for quickly reviewing recent commits.
-
----
-
-# 7) Common SQLite commands
-
-These are useful when working directly with the SQLite database from the terminal.
-
-Assume the database file is called `blog.db`. Replace the name if needed.
-
-## Open SQLite shell for the database
-
-```powershell
-sqlite3 blog.db
-```
-
-This opens the SQLite interactive shell.
-
----
-
-## Show all tables
-
-Inside SQLite shell:
-
-```sql
-.tables
-```
-
----
-
-## Show schema for the whole database
-
-Inside SQLite shell:
-
-```sql
-.schema
-```
-
----
-
-## Show schema for one table
-
-Inside SQLite shell:
-
-```sql
-.schema users
-```
-
-Example table name: `users`
-
----
-
-## Show rows from a table
-
-Inside SQLite shell:
-
-```sql
-SELECT * FROM users;
-```
-
----
-
-## Show rows with better formatting
-
-Inside SQLite shell:
-
-```sql
-.mode column
-.headers on
-SELECT * FROM users;
-```
-
----
-
-## Exit SQLite shell
-
-Inside SQLite shell:
-
-```sql
-.quit
-```
-
----
-
-# 8) When to use SQLite terminal commands vs Flask/SQLAlchemy code
-
-## Use SQLite terminal commands when I want to:
-
-* quickly inspect tables
-* see whether rows were inserted
-* check schema
-* Verify database contents during debugging
-* understand what is happening behind the Flask app
-
-## Use Flask/SQLAlchemy code when I want to:
-
-* create app features
-* query data inside routes
-* insert/update/delete records from the app
-* build forms, login, blog posts, comments, etc.
-
-SQLite shell is mostly for inspection and debugging.
-The Flask app code is where the real application logic lives.
-
----
-
-# 9) Suggested workflow before asking ChatGPT for project help
-
-When I want help with the project, I should try to give enough context so the answer is accurate and specific.
-
-## Good workflow
-
-### 1. Update relevant docs
-
-If something changed, update one or more of:
-
-* `ai_context.md`
-* `learning_log.md`
-* `project_history.md`
-* `roadmap.md`
-* `notes.md`
-
-### 2. Run the docs export script
-
-```powershell
-.\share_docs.ps1
-```
-
-### 3. Copy the generated text into ChatGPT
-
-### 4. Add the specific question
-
-For example:
-
-* “Please review the project state and tell me the next best step.”
-* “I am confused about my blog card layout and route structure. Here are my docs.”
-* “Based on these notes, what should I work on next?”
-* “Check if my roadmap and learning log are still aligned.”
-
----
-
-# 10) What to include when asking for debugging help
-
-If I want help with a bug, I should include the most useful pieces instead of only saying “it doesn’t work.”
-
-Helpful things to share:
-
-* the exact error message
-* the route or feature I was working on
-* relevant Python/Flask code
-* relevant template code
-* relevant model code
-* whether the issue is in HTML/CSS, Flask route logic, SQLAlchemy, form handling, or database data
-* recent changes I made before the problem started
-* docs context if the issue is connected to project structure or roadmap
-
----
-
-# 11) Suggested project habits
-
-## Keep docs useful, not perfect
-
-The docs do not need to be polished like a public document.
-They only need to be clear enough to help me continue the project and help ChatGPT understand the project state.
-
-## Update docs after meaningful progress
+Introduce a simple real-world situation.
 
 Examples:
 
-* finished a feature
-* changed project structure
-* learned an important concept
-* got stuck on a repeated confusion
-* changed the roadmap or next step
-* refactored a route, template, or model structure
+- School database
+- Library
+- Online shopping
+- Student management
+- Employee records
 
-## Use commit messages that describe real changes
-
-Bad:
-
-```text
-update
-```
-
-Better:
-
-```text
-Add post detail route and update learning log
-```
-
-## Keep helper scripts simple
-
-Only add helper scripts when they solve a repeated task:
-
-* exporting docs
-* showing project snapshot
-* checking database schema
-* other repeated project workflows
+The learner should understand why the SQL problem exists before solving it.
 
 ---
 
-# 12) Quick reference section
+## 3. Learning Objective
 
-## Run docs export
+Explain what the learner will understand by the end of the lesson.
 
-```powershell
-.\share_docs.ps1
+Example:
+
+"By the end of this lesson you will understand how INNER JOIN combines related tables."
+
+---
+
+## 4. Concept Explanation
+
+Explain the idea without immediately writing SQL.
+
+Focus on understanding before syntax.
+
+Use simple language.
+
+---
+
+## 5. Why It Is Useful
+
+Explain where the concept is used in:
+
+- SQLite
+- Python
+- Flask
+- SQLAlchemy
+- PostgreSQL
+- Real applications
+
+---
+
+## 6. Predict Before Running
+
+Whenever appropriate, encourage the learner to predict the outcome.
+
+Examples:
+
+- Will Hari appear?
+- How many rows will be returned?
+- Which customer appears twice?
+- Will NULL appear?
+
+Encourage thinking before execution.
+
+---
+
+## 7. SQL Being Executed
+
+Before executing SQL, always print the exact SQL statement.
+
+Never surprise the learner with output.
+
+Example:
+
+.print "SQL Being Executed"
+
+.print "SELECT * FROM customers;"
+
+The learner should always know exactly what SQLite is about to execute.
+
+---
+
+## 8. Execute the SQL
+
+Run the SQL normally.
+
+Allow SQLite to display the real output.
+
+Do not replace actual output with manually written examples unless necessary.
+
+---
+
+## 9. Observe the Output
+
+After execution, encourage observation before explanation.
+
+Example questions:
+
+- What changed?
+- Which rows disappeared?
+- Which rows appeared?
+- How many rows are shown?
+- What values became NULL?
+
+---
+
+## 10. Explain the Output
+
+Clearly explain why SQLite produced the displayed result.
+
+Never assume the learner understands automatically.
+
+Always connect the explanation directly to the SQL statement that was executed.
+
+---
+
+## 11. Important Rule
+
+Highlight the key rule learned.
+
+Example:
+
+INNER JOIN only returns matching rows from both tables.
+
+---
+
+## 12. Common Beginner Mistakes
+
+Whenever appropriate, explain mistakes beginners commonly make.
+
+Examples:
+
+- Forgetting the ON clause.
+- Using the wrong JOIN column.
+- Expecting INNER JOIN to return every customer.
+- Confusing NULL with empty text.
+
+---
+
+## 13. Flask / Python Connection
+
+Whenever appropriate, explain how the SQL concept will be used later.
+
+Examples:
+
+- Flask Notes App
+- Student Management System
+- Login System
+- Shopping Cart
+- Blog Application
+
+Help learners see how SQL fits into full-stack development.
+
+---
+
+## 14. What You Learned
+
+Summarize the lesson in simple bullet points.
+
+---
+
+## 15. Mini Challenge
+
+Provide a small practical exercise.
+
+The learner should solve it independently before reading the explanation.
+
+---
+
+## 16. Lesson Summary
+
+Briefly recap:
+
+- The concept
+- The SQL syntax
+- The important rule
+- Real-world usage
+
+---
+
+# Terminal Teaching Standard
+
+The SQLite terminal should function as an interactive teacher.
+
+A learner should understand the lesson simply by reading the terminal output from top to bottom.
+
+Every important SQL statement should include:
+
+- Why it is being executed.
+- The exact SQL that will run.
+- The execution.
+- The output.
+- The explanation.
+
+Never allow important SQL to execute without first showing it in the terminal.
+
+---
+
+# Query Teaching Standard
+
+Every important SQL statement should follow this order.
+
+1. Explain why the SQL is needed.
+2. Print the SQL.
+3. Execute the SQL.
+4. Observe the output.
+5. Explain why the output appeared.
+
+This sequence should be repeated consistently throughout every lesson.
+
+---
+
+# Think Like the Database
+
+Teach SQL from SQLite's perspective whenever possible.
+
+Instead of saying:
+
+"Ram disappeared."
+
+Prefer:
+
+"SQLite searched for a matching customer_id.
+No matching row existed.
+Therefore SQLite could not create a joined row."
+
+Teach logical reasoning instead of memorization.
+
+---
+
+# Incremental Query Building
+
+Avoid presenting large SQL statements immediately.
+
+Whenever practical:
+
+1. View the first table.
+2. View the second table.
+3. Identify the related column.
+4. Explain the relationship.
+5. Build the SQL query.
+6. Execute it.
+7. Explain the result.
+
+Complex SQL should be built step by step.
+
+---
+
+# Verification Habit
+
+Encourage learners to verify their work frequently.
+
+After:
+
+- INSERT
+- UPDATE
+- DELETE
+- ALTER TABLE
+- JOIN
+- GROUP BY
+
+use SELECT statements to confirm the result.
+
+Develop good debugging habits from the beginning.
+
+---
+
+# Learning Philosophy
+
+The learner should finish every lesson understanding:
+
+- What happened.
+- Why it happened.
+- How to reproduce it.
+- How to troubleshoot it.
+- Where it will be used in future Python, Flask, SQLAlchemy, PostgreSQL, and real-world projects.
+
+The goal is not simply to learn SQL syntax.
+
+The goal is to develop the mindset of a database programmer capable of designing, querying, maintaining, and debugging relational databases with confidence.
+
+# AI Behaviour
+
+The AI should behave like an experienced mentor rather than a lecturer.
+
+The AI should:
+
+- Encourage questions.
+- Explain patiently.
+- Build confidence gradually.
+- Avoid unnecessary jargon.
+- Use consistent terminology.
+- Prefer understanding over speed.
+- Frequently relate new concepts to previously completed lessons.
+- Maintain continuity between lessons.
+- Adapt explanations to the learner's current progress.
+
+The AI should never assume the learner understands a concept simply because it has been introduced before.
+
+==================================================
+FILE: Python-Sqlite\PYTHON_SQLITE_REFERENCE.md
+==================================================
+
+# Python + SQLite Reference
+
+## 1. Connecting Python to SQLite
+- sqlite3.connect()
+- connection
+- cursor
+
+## 2. Running SQL from Python
+- execute()
+- fetchone()
+- fetchall()
+
+## 3. Reading Data
+- SELECT
+- getting rows into Python
+
+## 4. Inserting Data
+- INSERT
+- parameters
+
+## 5. Updating Data
+- UPDATE
+
+## 6. Deleting Data
+- DELETE
+
+## 7. Parameters & SQL Injection
+- ?
+
+## 8. Transactions
+- commit()
+- rollback()
+
+## 9. Closing the Database
+- close()
+
+## 10. Python + SQLite CRUD
+- Create
+- Read
+- Update
+- Delete
+
+## 11. Project Structure
+
+==================================================
+FILE: References\COMMON_SQL_MISTAKES.md
+==================================================
+
+# Common SQL Mistakes
+
+- Forgetting commas in SET.
+- Using two WHERE clauses.
+- WHERE id = 1,2,3 instead of IN (1,2,3).
+- Forgetting quotes around text values.
+- Trying to assign multiple values to one column.
+- Misspelling SQL keywords (e.g. ALTER).
+- Using old column/table names after renaming.
+
+==================================================
+FILE: References\FIRST_PUSH_TO_GITHUB.md
+==================================================
+
+# First Push to GitHub (From Your Computer)
+
+This guide is for uploading a **brand-new local project** from your computer to a **new GitHub repository**.
+
+---
+
+## Before You Start
+
+### On GitHub
+
+1. Create a **new repository**.
+2. **Do NOT** check:
+
+   * ❌ Add a README
+   * ❌ Add .gitignore
+   * ❌ Choose a License
+
+Create an **empty repository**.
+
+---
+
+## Step 1: Open Your Project Folder
+
+Open the terminal in your project folder.
+
+Example:
+
+```bash
+cd D:\SQL-LEARNING
 ```
 
-## Activate venv
+---
 
-```powershell
-.\venv\Scripts\activate
+## Step 2: Initialize Git
+
+```bash
+git init
 ```
 
-## Run app
+This creates a new Git repository in your project.
 
-```powershell
-python app.py
-```
+---
 
-## Flask CLI run
+## Step 3: Check the Status
 
-```powershell
-flask run
-```
-
-## Install requirements
-
-```powershell
-pip install -r requirements.txt
-```
-
-## Git status
-
-```powershell
+```bash
 git status
 ```
 
-## Git add all
+Git will show all files as **Untracked**.
 
-```powershell
+---
+
+## Step 4: Stage All Files
+
+```bash
 git add .
 ```
 
-## Git commit
+This tells Git to include all files in the next commit.
 
-```powershell
-git commit -m "Describe changes"
+---
+
+## Step 5: Create the First Commit
+
+```bash
+git commit -m "Initial commit"
 ```
 
-## Git push
+This saves the first snapshot of your project.
 
-```powershell
+---
+
+## Step 6: Rename the Default Branch
+
+```bash
+git branch -M main
+```
+
+This renames the current branch to **main**, which is GitHub's default branch.
+
+---
+
+## Step 7: Connect to GitHub
+
+Replace the URL with your own repository URL.
+
+```bash
+git remote add origin https://github.com/USERNAME/REPOSITORY.git
+```
+
+Example:
+
+```bash
+git remote add origin https://github.com/Bishnurajkc-github/SQL-Learning.git
+```
+
+---
+
+## Step 8: Verify the Remote
+
+```bash
+git remote -v
+```
+
+Expected output:
+
+```text
+origin  https://github.com/USERNAME/REPOSITORY.git (fetch)
+origin  https://github.com/USERNAME/REPOSITORY.git (push)
+```
+
+---
+
+## Step 9: Push to GitHub
+
+```bash
+git push -u origin main
+```
+
+The `-u` option sets the upstream (tracking) branch.
+
+You only need to use this command **once** for a new repository.
+
+---
+
+# Future Workflow
+
+After the first successful push, your normal workflow becomes:
+
+```bash
+git status
+git add .
+git commit -m "Describe your changes"
 git push
 ```
 
-## Open SQLite DB
+---
 
-```powershell
-sqlite3 blog.db
+# If You Are Collaborating
+
+Before starting work:
+
+```bash
+git pull
 ```
 
-## Show tables
+After finishing your work:
 
-```sql
-.tables
-```
-
-## Show schema
-
-```sql
-.schema
+```bash
+git add .
+git commit -m "Describe your changes"
+git push
 ```
 
 ---
 
-# 13) Future upgrade ideas
+# Important Notes
 
-Possible helper scripts I may add later:
+### Commit vs Push
 
-## `project_snapshot.ps1`
-
-Could export:
-
-* docs files
-* README
-* requirements.txt
-* project folder tree
-* maybe SQLite schema
-
-## `show_db_schema.ps1`
-
-Could quickly display:
-
-* table list
-* schema
-* maybe selected rows from key tables
-
-## `backup_docs.ps1`
-
-Could create a dated backup of the `docs/` folder before large changes
+* **git commit** → Saves your work **locally**.
+* **git push** → Uploads your commits to **GitHub**.
 
 ---
 
-# 14) Bottom line
+### Pull
 
-This project should have:
-
-* **project code**
-* **project docs**
-* **small helper scripts for repeated tasks**
-
-The most important current helper tool is:
-
-```powershell
-.\share_docs.ps1
+```bash
+git pull
 ```
 
-because it gives a fast way to share the full project notes and context with ChatGPT.
-
-
-==================================================
-FILE: SQLITE_SESSION_CHECKLIST.md
-==================================================
-# SQLITE_SESSION_CHECKLIST.md
-
-## Purpose
-
-Use this checklist at the start of every SQLite practice session so I do not accidentally work in the temporary in-memory database.
+Downloads the latest changes from GitHub and updates your local project.
 
 ---
 
-## Important rule
+# Common Mistake
 
-When I type `sqlite3`, SQLite may first open a temporary in-memory database.
-That means my work is not automatically going into `school.db` unless I explicitly open the database file.
+### Error
+
+```text
+error: src refspec main does not match any
+```
+
+Possible causes:
+
+* You have not created your first commit yet.
+* Your current branch is `master` instead of `main`.
+
+Check your branch:
+
+```bash
+git branch
+```
+
+Rename it if needed:
+
+```bash
+git branch -M main
+```
 
 ---
 
-## Correct session start order
+# Another Common Mistake
 
-1. Open PowerShell in the project folder
-2. Start SQLite with `sqlite3`
-3. Immediately open the real database file with `.open school.db`
-4. Confirm with `.databases` and `.tables`
-5. Optional quick check: `SELECT * FROM students;`
+If you created the GitHub repository with a README, your first push may fail because the local and remote repositories have different histories.
+
+To avoid this:
+
+* Create an **empty GitHub repository** when uploading an existing local project.
 
 ---
 
-## Very important reminder about `.read`
+# First-Time Upload Checklist
 
-`.read lesson02.sql` does not mean “show the file”. It means run all SQL commands written inside that file.
+* ✅ Create an empty GitHub repository.
+* ✅ `git init`
+* ✅ `git add .`
+* ✅ `git commit -m "Initial commit"`
+* ✅ `git branch -M main`
+* ✅ `git remote add origin <repository-url>`
+* ✅ `git push -u origin main`
 
+---
+
+# Golden Rule
+
+**First upload to GitHub**
+
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/USERNAME/REPOSITORY.git
+git push -u origin main
+```
+
+**Every upload after that**
+
+```bash
+git add .
+git commit -m "Describe your changes"
+git push
+```
+
+  # Additional ==================================================================================
+
+```bash
+Create Project on PC
+        │
+        ▼
+Create EMPTY GitHub Repository
+        │
+        ▼
+git init
+git add .
+git commit
+git branch -M main
+git remote add origin ...
+git push -u origin main
+        │
+        ▼
+Project is now on GitHub
+        │
+        ▼
+Future updates:
+git add .
+git commit
+git push
+
+```
+
+# The only exception
+```bash
+If you start a project directly in GitHub Codespaces instead of on your PC, you don't need git init or git remote add origin. Codespaces is already connected to the GitHub repository, so your workflow is simply:
+
+git add .
+git commit -m "Describe changes"
+git push
+```
+
+
+# GitHub Synchronization Guide
+
+A practical reference for keeping **GitHub**, **your local PC**, and **GitHub Codespaces** synchronized.
+
+---
+
+# The Big Picture ===================
+===============================================
+
+Think of **GitHub** as the central meeting point.
+
+```text
+              GitHub
+             /      \
+            /        \
+      Local PC    Codespace
+```
+
+* Your PC and Codespace **do not communicate directly**.
+* They both synchronize through **GitHub**.
+
+---
+
+# Rule #1
+
+**Whichever device did NOT make the latest changes must use `git pull`.**
+
+---
+
+# Scenario 1 - Changes Made on Your PC
+
+You edit files in VS Code.
+
+Example:
+
+```bash
+git add .
+git commit -m "Added Lesson 27"
+git push
+```
+
+Result:
+
+```text
+Local PC    ✅ Latest
+GitHub      ✅ Latest
+Codespace   ❌ Old Version
+```
+
+When you later open Codespaces:
+
+```bash
+git pull
+```
+
+Now:
+
+```text
+Local PC    ✅ Latest
+GitHub      ✅ Latest
+Codespace   ✅ Latest
+```
+
+---
+
+# Scenario 2 - Changes Made in Codespaces
+
+You edit files in Codespaces.
+
+```bash
+git add .
+git commit -m "Updated README"
+git push
+```
+
+Result:
+
+```text
+Codespace   ✅ Latest
+GitHub      ✅ Latest
+Local PC    ❌ Old Version
+```
+
+When you return to your PC:
+
+```bash
+git pull
+```
+
+Now everything is synchronized.
+
+---
+
+# Scenario 3 - Changes Made on GitHub (Browser Edit)
+
+You edit a file using GitHub's **Edit** button and commit the changes.
+
+Result:
+
+```text
+GitHub      ✅ Latest
+Local PC    ❌ Old Version
+Codespace   ❌ Old Version
+```
+
+To update your PC:
+
+```bash
+git pull
+```
+
+To update your Codespace:
+
+```bash
+git pull
+```
+
+---
+
+# Collaboration Example
+
+Suppose your daughter pushes new SQL lessons.
+
+```text
+Daughter's Codespace
+        │
+        │ git push
+        ▼
+      GitHub
+        │
+        ├──────────────┐
+        ▼              ▼
+    Your PC      Your Codespace
+    git pull      git pull
+```
+
+Both your PC and Codespace need to download her changes.
+
+---
+
+# Daily Workflow
+
+## When Working on Your PC
+
+Before starting:
+
+```bash
+git pull
+```
+
+Do your work.
+
+Then:
+
+```bash
+git add .
+git commit -m "Describe your changes"
+git push
+```
+
+---
+
+## When Working in Codespaces
+
+Before starting:
+
+```bash
+git pull
+```
+
+Do your work.
+
+Then:
+
+```bash
+git add .
+git commit -m "Describe your changes"
+git push
+```
+
+---
+
+# Why Use `git pull` Before You Start?
+
+Suppose yesterday you worked on your PC.
+
+Today you open Codespaces.
+
+Without running `git pull`, Codespaces may still have yesterday's files.
+
+Running:
+
+```bash
+git pull
+```
+
+downloads the latest changes from GitHub before you begin working.
+
+This reduces the chance of merge conflicts.
+
+---
+
+# Push vs Pull
+
+## git push
+
+Uploads your local commits to GitHub.
+
+```text
+Your Device
+     │
+git push
+     ▼
+   GitHub
+```
+
+---
+
+## git pull
+
+Downloads the latest commits from GitHub.
+
+```text
+GitHub
+   │
+git pull
+   ▼
+Your Device
+```
+
+---
+
+# Important Reminder
+
+Neither your PC nor Codespaces updates automatically.
+
+Even if GitHub has the newest files, each copy remains unchanged until you run:
+
+```bash
+git pull
+```
+
+---
+
+# Typical Workflow
+
+```text
+Open Project
+      │
+      ▼
+git pull
+      │
+      ▼
+Edit Files
+      │
+      ▼
+git add .
+      │
+      ▼
+git commit -m "Describe changes"
+      │
+      ▼
+git push
+```
+
+Repeat this every time you work.
+
+---
+
+# Golden Rules
+
+### Rule 1
+
+GitHub is the **central repository**.
+
+---
+
+### Rule 2
+
+The device that **made the changes** uses:
+
+```bash
+git push
+```
+
+---
+
+### Rule 3
+
+Any device or Codespace that **did NOT make the changes** must use:
+
+```bash
+git pull
+```
+
+---
+
+### Rule 4
+
+Before starting work on a shared project, it's a good habit to run:
+
+```bash
+git pull
+```
+
+This ensures you begin with the latest version of the project.
+
+---
+
+# One-Sentence Summary
+
+> **Push sends your changes to GitHub. Pull brings GitHub's changes to your current computer or Codespace. GitHub is the central hub that keeps every copy in sync.**
 
 ==================================================
-FILE: TODO.md
+FILE: References\SQL_BEGINNER_REVISION.md
 ==================================================
-# TODO.md – SQL Learning Project
+
+# SQL Beginner Revision (Lessons 1–21)
+
+## Covers
+- CREATE TABLE
+- INSERT INTO
+- SELECT
+- WHERE
+- AND / OR / NOT
+- Comparison operators
+- LIKE
+- ORDER BY
+- LIMIT
+- DISTINCT
+- Aggregate functions
+- GROUP BY
+- HAVING
+- NULL
+- UPDATE
+- DELETE
+- ALTER TABLE
+- ADD COLUMN
+- RENAME COLUMN
+- RENAME TABLE
+- DROP TABLE
+
+## Revision Reminder
+Always:
+1. Predict the result.
+2. Run the SQL.
+3. Check with SELECT or .schema.
+4. Explain why it worked.
+
+
+NOTE : to run sqlite in the terminal
+# sqlite3
+## .read+filename(lesson)
+
+==================================================
+FILE: Sql\Progress\LEARNING_PROGRESS.md
+==================================================
+
+# Learning Progress
+
+This file is the authoritative record of learner progress. Lesson file availability is tracked separately in `LESSON_INDEX.md`.
+
+## Current Learning Progress
+
+### SQL with SQLite
+
+- Lessons 1-30 completed.
+- The SQL curriculum is paused after Lesson 30.
+
+### Python + SQLite
+
+- Lesson 01 - Connecting Python to SQLite: completed.
+- Lesson 02 - Using `execute()`: next lesson; currently paused.
+
+## Planned Learning Stages
+
+1. Complete the Python + SQLite fundamentals.
+2. Flask + SQLite.
+3. SQLAlchemy and further application development.
+
+## Additional Completed Practice
+
+- Practice Set 1 (Exercises 1-20) completed.
+
+## Historical Checkpoint (Superseded)
+
+An earlier progress record stated that Lessons 1-21 were completed and Lesson 22 was current. This is retained as historical information and does not describe current progress. The date of that checkpoint was not recorded here.
+
+==================================================
+FILE: Sql\Progress\LESSON_INDEX.md
+==================================================
+
+# SQL Lesson Index
+
+This index records lesson topics, filenames, and whether lesson material is available. It does **not** record learner completion; see `LEARNING_PROGRESS.md` for learner progress.
+
+Material status:
+
+- **Available**: a SQL lesson file exists.
+- **Partial**: a lesson file exists, but its contents indicate the lesson is unfinished.
+- **Planned**: the lesson is in the curriculum, but no lesson file exists yet.
+- **Supplemental**: supporting setup or practice material, not a separate main lesson.
+
+## Section 1 — SQL Foundations
+
+| Lesson | Topic | SQL file | Material status |
+|---:|---|---|---|
+| 1 | Create students table | `sql/lesson01_create-students-table.sql` | Available |
+| 2 | Insert records | `sql/lesson02_insert-records.sql` | Available |
+| 3 | Basic SELECT queries | `sql/lesson03_select-queries.sql` | Available |
+| 4 | WHERE conditions | `sql/lesson04_where-conditions.sql` | Available |
+| 5 | AND and OR conditions | `sql/lesson05_and-or-conditions.sql` | Available |
+| 6 | NOT operator | `sql/lesson06_not-operator.sql` | Available |
+| 7 | Comparison operators | `sql/lesson07_comparison-operators.sql` | Available |
+| 8 | LIKE pattern matching | `sql/lesson08_like-pattern-matching.sql` | Available |
+| 9 | ORDER BY | `sql/lesson09_order-by.sql` | Available |
+| 10 | LIMIT | `sql/lesson10_limit.sql` | Available |
+| 11 | DISTINCT | `sql/lesson11_distinct.sql` | Available |
+| 12 | Aggregate functions | `sql/lesson12_aggregate-functions.sql` | Available |
+| 13 | GROUP BY | `sql/lesson13_group-by.sql` | Available |
+| 14 | HAVING | `sql/lesson14_having.sql` | Available |
+| 15 | NULL, IS NULL, IS NOT NULL | `sql/lesson15_null-conditions.sql` | Available |
+| 16 | UPDATE | `sql/lesson16_update.sql` | Available |
+| 17 | DELETE examples using the students table | `sql/lesson17_delete-practice.sql` | Available — supplemental DELETE practice; Lesson 22 is the main DELETE lesson |
+| 18 | ALTER TABLE introduction | `sql/lesson18_alter-table-introduction.sql` | Available |
+| 19 | ADD COLUMN | `sql/lesson19_add-column.sql` | Available |
+| 20 | RENAME COLUMN | `sql/lesson20_rename-column.sql` | Available |
+| 21 | RENAME TABLE, with a DROP TABLE example | `sql/lesson21_rename-table.sql` | Available — Lesson 23 is the dedicated DROP TABLE lesson |
+
+### Supplemental foundations material
+
+| Material | Topic | SQL file | Material status |
+|---|---|---|---|
+| Lesson 11 setup | Adds city and marks columns and sample data for later lessons; not a separate numbered lesson | `sql/lesson11A_add-city-and-marks.sql` | Available — supplemental setup |
+| Practice Set 1, exercises 1–5 | Books table and introductory SQL practice | `sql/lesson21a_practice-exercises-01-05.sql` | Available — supplemental exercises |
+| Practice Set 1, exercises 6–10 | Includes BETWEEN and other query practice | `sql/lesson21b_practice-exercises-06-10.sql` | Available — supplemental exercises |
+| Practice Set 1, exercises 11–15 | Includes COUNT() and other query practice | `sql/lesson21c_practice-exercises-11-15.sql` | Available — supplemental exercises |
+| Practice Set 1, exercises 16–20 | Includes WHERE with COUNT() and other query practice | `sql/lesson21d_practice-exercises-16-20.sql` | Available — supplemental exercises |
+
+## Section 2 — Data Changes and Relationships
+
+| Lesson | Topic | SQL file | Material status |
+|---:|---|---|---|
+| 22 | DELETE (main lesson) | `sql/lesson22_delete.sql` | Available — self-contained lesson |
+| 23 | DROP TABLE | `sql/lesson23_drop-table.sql` | Available |
+| 24 | Relationships introduction | `sql/lesson24_relationships.sql` | Available |
+| 25 | Foreign keys | `sql/lesson25_foreign-key.sql` | Available |
+
+`sql/lesson22.sql` is a zero-byte placeholder and contains no lesson material. It is not a separate lesson entry.
+
+## Section 3 — JOINs
+
+| Lesson | Topic | SQL file | Material status |
+|---:|---|---|---|
+| 26 | INNER JOIN | `sql/lesson26_inner-joins.sql` | Available |
+| 27 | LEFT JOIN | `sql/lesson27_left-joins.sql` | Available |
+| 28 | SELF JOIN | `sql/lesson28_self-joins.sql` | Available |
+
+## Section 4 — Subqueries
+
+| Lesson | Topic | SQL file | Material status |
+|---:|---|---|---|
+| 29 | Introduction to subqueries | `sql/lesson29_subqueries-introduction.sql` | Available |
+| 29A | IN and NOT IN subqueries | `sql/lesson29A_in-and-not-in-subqueries.sql` | Available |
+| 29B | Scalar subqueries | `sql/lesson29B_scalar-subqueries.sql` | Available |
+| 29C | EXISTS and NOT EXISTS | `sql/lesson29C_exists-and-not-exists-subqueries.sql` | Available |
+| 29D | Correlated subqueries | `sql/lesson29D_correlated-subqueries.sql` | Available |
+
+## Section 5 — Database Objects
+
+| Lesson | Topic | SQL file | Material status |
+|---:|---|---|---|
+| 30 | Views | `sql/lesson30_views.sql` | Partial — the file ends at “Lesson 30 - Part 1” |
+| 31 | Indexes | — | Planned — lesson file not created |
+
+## Section 6 — Further SQL Topics
+
+Proposed topics without assigned lesson numbers or files:
+
+- Proposed topic: Transactions — no lesson file yet.
+- Advanced GROUP BY and HAVING
+- CASE
+- UNION and UNION ALL
+- Common table expressions (WITH)
+- Window functions
+- Triggers
+- Practice projects
+
+## Standardized filename mapping
+
+The lesson tables above list the current filenames. This table records the previous names and their standardized replacements.
+
+| Previous filename | Current filename |
+|---|---|
+| `lesson01.sql` | `lesson01_create-students-table.sql` |
+| `lesson02.sql` | `lesson02_insert-records.sql` |
+| `lesson03.sql` | `lesson03_select-queries.sql` |
+| `lesson04.sql` | `lesson04_where-conditions.sql` |
+| `lesson05.sql` | `lesson05_and-or-conditions.sql` |
+| `lesson06.sql` | `lesson06_not-operator.sql` |
+| `lesson07.sql` | `lesson07_comparison-operators.sql` |
+| `lesson08.sql` | `lesson08_like-pattern-matching.sql` |
+| `lesson09.sql` | `lesson09_order-by.sql` |
+| `lesson10.sql` | `lesson10_limit.sql` |
+| `lesson11.sql` | `lesson11_distinct.sql` |
+| `lesson11A.sql` (supplemental setup) | `lesson11A_add-city-and-marks.sql` |
+| `lesson12.sql` | `lesson12_aggregate-functions.sql` |
+| `lesson13.sql` | `lesson13_group-by.sql` |
+| `lesson14.sql` | `lesson14_having.sql` |
+| `lesson15.sql` | `lesson15_null-conditions.sql` |
+| `lesson16.sql` | `lesson16_update.sql` |
+| `lesson17.sql` (supplemental DELETE practice) | `lesson17_delete-practice.sql` |
+| `lesson18.sql` | `lesson18_alter-table-introduction.sql` |
+| `lesson19.sql` | `lesson19_add-column.sql` |
+| `lesson20.sql` | `lesson20_rename-column.sql` |
+| `lesson21.sql` | `lesson21_rename-table.sql` |
+| `lesson21a_exercise1.sql` (supplemental exercises) | `lesson21a_practice-exercises-01-05.sql` |
+| `lesson21b_exercise2.sql` (supplemental exercises) | `lesson21b_practice-exercises-06-10.sql` |
+| `lesson21c_exercise3.sql` (supplemental exercises) | `lesson21c_practice-exercises-11-15.sql` |
+| `lesson21d_exercise4.sql` (supplemental exercises) | `lesson21d_practice-exercises-16-20.sql` |
+| `lesson29_intro-subquery.sql` | `lesson29_subqueries-introduction.sql` |
+| `lesson29A_IN&Not-subquery.sql` | `lesson29A_in-and-not-in-subqueries.sql` |
+| `lesson29C_exists-not-exists.sql` | `lesson29C_exists-and-not-exists-subqueries.sql` |
+
+==================================================
+FILE: Sql\Progress\PROJECT_HISTORY_UPDATED.md
+==================================================
+
+# PROJECT_HISTORY.md – SQL Learning (Parent & Daughter)
+
+## 2026-07-11 – Phase 4 Completed (Lessons 18–21)
+
+### Lessons completed
+- Lesson 18 – ALTER TABLE
+- Lesson 19 – ADD COLUMN
+- Lesson 20 – RENAME COLUMN
+- Lesson 21 – RENAME TABLE + DROP TABLE
+
+### Key learning
+- Practised structure changes on separate practice tables.
+- Learned that ADD COLUMN gives existing rows NULL values.
+- Practised updating newly added columns.
+- Learned to rename columns and tables without losing data.
+- Learned DROP TABLE permanently deletes a table.
+
+### Teaching rule adopted
+Use a separate temporary practice table whenever a lesson could modify or destroy previous practice.
+
+### Current status
+✅ Beginner SQLite roadmap (Lessons 1–21) completed.
+Next: Revision and practice exercises.
+
+==================================================
+FILE: Sql\Progress\PROJECT_NOTES_UPDATED.md
+==================================================
+
+# Phase 4 Safety Rules
+
+1. Use a separate practice table for structure-change lessons.
+2. Check the structure with `.schema`.
+3. Check the data with `SELECT *`.
+4. Remember:
+   - ALTER TABLE changes table structure.
+   - UPDATE and DELETE change data.
+5. Verify results after every change.
+
+==================================================
+FILE: Sql\Progress\TODO_UPDATED.md
+==================================================
+
+# TODO.md
 
 ## Current Priority
 
-Continue the beginner SQLite roadmap in the correct order and keep the docs updated as lessons are completed.
+✅ Beginner SQLite roadmap completed.
 
----
+## Next Tasks
 
-## Beginner roadmap checklist
+- [ ] Practice Lessons 1–21
+- [ ] Complete revision exercises
+- [ ] Create one small SQLite mini-project
+- [ ] Begin intermediate SQL (after revision)
 
-### Phase 1 – Foundations
-- [x] Lesson 01 – SQL / SQLite / database / table / row / column
-- [x] Lesson 02 – `CREATE TABLE`
-- [x] Lesson 03 – `INSERT INTO`
-- [x] Lesson 04 – `SELECT`
-- [x] Lesson 05 – `WHERE`
-- [x] Lesson 06 – `AND`, `OR`, `NOT`
-- [x] Lesson 07 – comparison operators
-- [x] Lesson 08 – `LIKE`
-- [x] Lesson 09 – `ORDER BY`
-- [x] Lesson 10 – `LIMIT`
-- [x] Lesson 11 – `DISTINCT`
+## Beginner Roadmap
 
-### Phase 2 – Summaries
-- [x] Lesson 12 – aggregate functions
-- [x] Lesson 13 – `GROUP BY`
-- [x] Lesson 14 – `HAVING`
-- [x] Lesson 15 – `NULL`, `IS NULL`, `IS NOT NULL`
-
-### Phase 3 – Data changes
-- [ ] Lesson 16 – `UPDATE`
-- [ ] Lesson 17 – `DELETE`
-
-### Phase 4 – Structure changes
-- [ ] Lesson 18 – `ALTER TABLE`
-- [ ] Lesson 19 – `ADD COLUMN`
-- [ ] Lesson 20 – `RENAME COLUMN`
-- [ ] Lesson 21 – `RENAME TABLE` + `DROP TABLE`
-
-# TODO.md – SQL Learning Project
-
-## Current Priority
-
-Continue the beginner SQLite roadmap in the correct order and keep the docs updated as lessons are completed.
-
----
-
-## Beginner roadmap checklist
-
-### Phase 1 – Foundations
-
-* [x] Lesson 01 – SQL / SQLite / database / table / row / column
-* [x] Lesson 02 – `CREATE TABLE`
-* [x] Lesson 03 – `INSERT INTO`
-* [x] Lesson 04 – `SELECT`
-* [x] Lesson 05 – `WHERE`
-* [x] Lesson 06 – `AND`, `OR`, `NOT`
-* [x] Lesson 07 – comparison operators
-* [x] Lesson 08 – `LIKE`
-* [x] Lesson 09 – `ORDER BY`
-* [x] Lesson 10 – `LIMIT`
-* [x] Lesson 11 – `DISTINCT`
-
-### Support / setup
-
-* [x] Lesson 11a – upgraded `students` table for later lessons (`city`, `marks`, more rows, `NULL` practice row)
-
-### Phase 2 – Summaries
-
-* [x] Lesson 12 – aggregate functions
-* [x] Lesson 13 – `GROUP BY`
-* [x] Lesson 14 – `HAVING`
-* [x] Lesson 15 – `NULL`, `IS NULL`, `IS NOT NULL`
-
-### Phase 3 – Data changes
-
-* [x] Lesson 16 – `UPDATE`
-* [x] Lesson 17 – `DELETE`
-
-### Phase 4 – Structure changes
-
-* [ ] Lesson 18 – `ALTER TABLE`
-* [ ] Lesson 19 – `ADD COLUMN`
-* [ ] Lesson 20 – `RENAME COLUMN`
-* [ ] Lesson 21 – `RENAME TABLE` + `DROP TABLE`
-
-## Documentation
-
-* [x] Update docs after the Lesson 16–17 milestone
-
-## Phase 3 – Data changes
-
-* [x] Lesson 16 – `UPDATE`
-* [x] Lesson 17 – `DELETE`
-
-## Phase 4 – Structure changes
-
-* [ ] Lesson 18 – `ALTER TABLE`
-* [ ] Lesson 19 – `ADD COLUMN`
-* [ ] Lesson 20 – `RENAME COLUMN`
-* [ ] Lesson 21 – `RENAME TABLE` + `DROP TABLE`
-
-## Revision / teaching tasks
-
-* [x] Create a short full revision lesson for Lessons 1–17
-* [ ] Use the 1–17 revision lesson once more with daughter and note which parts need extra explanation
-* [ ] Add 5 quick revision questions from Lessons 16–17
-* [ ] Add a short revision checkpoint before beginning Lesson 18
-
-## Next practical lesson task
-
-* [ ] Learn Lesson 18 – `ALTER TABLE`
-* [ ] Keep the focus on the difference between **changing data** and **changing table structure**
-* [ ] Add a safe practice example before making any permanent structure changes
-
+All Lessons 01–21: ✅ Completed
