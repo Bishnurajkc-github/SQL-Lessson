@@ -37,10 +37,10 @@ Use the [SQL Lesson Index](docs/Sql/Progress/LESSON_INDEX.md) to find lesson top
 The `py-sql/` folder currently contains the Lesson 01 connection example. From the project root, run:
 
 ```powershell
-python py-sql/lesson01_connecting_python_sqlite.py
+python py-sql/le_01_connect.py
 ```
 
-This example connects to the existing `databases/school.db` and prints the connection object. The [Python + SQLite reference](docs/Python-Sqlite/PYTHON_SQLITE_REFERENCE.md) outlines topics including `execute()`. A separate Python Lesson 02 file is not currently present.
+This lesson connects to `databases/students.db`, creates a cursor, and closes the connection. The [Python + SQLite reference](docs/Python-Sqlite/PYTHON_SQLITE_REFERENCE.md) outlines topics including `execute()`. The file `py-sql/le_02_execute.py` exists but is currently an empty placeholder, so its lesson material is not yet available.
 
 The learning path connects SQL knowledge to Python’s `sqlite3` module, then to the planned Flask + SQLite stage. SQLAlchemy and broader application development are later stages of the project roadmap.
 
@@ -53,7 +53,7 @@ The learning path connects SQL knowledge to Python’s `sqlite3` module, then to
 - `docs/Sql/Progress/` — SQL lesson index, learner progress, project history, and notes.
 - `docs/Python-Sqlite/` — Python + SQLite reference material.
 - `docs/References/` — SQL revision and other reference notes.
-- `docs/Archive/` — archive folder.
+
 - `share_docs.ps1` — collects Markdown files under `docs/` into a text export.
 - `all_docs_for_chatgpt.txt` — generated documentation export.
 
