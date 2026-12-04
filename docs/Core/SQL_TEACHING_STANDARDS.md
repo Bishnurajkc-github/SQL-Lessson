@@ -236,7 +236,7 @@ Examples:
 
 SQL:
 - sql/lesson26_inner-joins.sql
-- lesson30_views.sql
+- sql/lesson30_views.sql
 
 Python + SQLite:
 - le_01_connect.py
@@ -327,4 +327,3 @@ Practise it.
 Repeat when needed.
 
 The objective is not merely to finish lessons, but to develop independent problem-solving skills.
-EOF
